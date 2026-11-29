@@ -1,4 +1,4 @@
-{ config, ... }:
+{ lib, config, ... }:
 let
   domain = "monitoring.${config.networking.domain}";
 in
@@ -96,6 +96,10 @@ in
         scrape_interval = "15s";
       }
     ];
+  };
+  systemd.services.prometheus-node-exporter.serviceConfig = {
+    # we have to see the real homes. Otherwise the exporter reports garbage for the ZFS dataset we mount on /home
+    ProtectHome = lib.mkForce false;
   };
 
   # nginx reverse proxy
