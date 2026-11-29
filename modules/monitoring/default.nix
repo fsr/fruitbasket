@@ -52,6 +52,9 @@ in
         name = "grafana";
         ensureDBOwnership = true;
       }
+      {
+        name = "postgres-exporter";
+      }
     ];
     ensureDatabases = [ "grafana" ];
   };
@@ -69,26 +72,37 @@ in
         enable = true;
         group = "disk";
       };
+      postgres = {
+        enable = true;
+        dataSourceName = "user=postgres-exporter database=postgres host=/run/postgresql sslmode=disable";
+      };
     };
     scrapeConfigs = [
       {
         job_name = "node";
         static_configs = [{
-          targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.node.port}" ];
+          targets = [ "quitte:${toString config.services.prometheus.exporters.node.port}" ];
         }];
         scrape_interval = "15s";
       }
       {
         job_name = "smartctl";
         static_configs = [{
-          targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.smartctl.port}" ];
+          targets = [ "quitte:${toString config.services.prometheus.exporters.smartctl.port}" ];
         }];
         scrape_interval = "15s";
       }
       {
         job_name = "rspamd";
         static_configs = [{
-          targets = [ "localhost:11334" ];
+          targets = [ "quitte:11334" ];
+        }];
+        scrape_interval = "15s";
+      }
+      {
+        job_name = "postgres";
+        static_configs = [{
+          targets = [ "quitte:${toString config.services.prometheus.exporters.postgres.port}" ];
         }];
         scrape_interval = "15s";
       }
