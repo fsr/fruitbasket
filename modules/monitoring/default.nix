@@ -65,6 +65,10 @@ in
         enabledCollectors = [ "systemd" ];
         port = 9002;
       };
+      smartctl = {
+        enable = true;
+        group = "disk";
+      };
     };
     scrapeConfigs = [
       {
@@ -75,23 +79,16 @@ in
         scrape_interval = "15s";
       }
       {
-        job_name = "rspamd";
+        job_name = "smartctl";
         static_configs = [{
-          targets = [ "rspamd.ifsr.de:11334" ];
+          targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.smartctl.port}" ];
         }];
         scrape_interval = "15s";
       }
       {
-        job_name = "fabric";
+        job_name = "rspamd";
         static_configs = [{
-          targets = [ "127.0.0.1:25585" ];
-        }];
-        scrape_interval = "60s";
-      }
-      {
-        job_name = "authentik";
-        static_configs = [{
-          targets = [ "127.0.0.1:9300" ];
+          targets = [ "localhost:11334" ];
         }];
         scrape_interval = "15s";
       }
