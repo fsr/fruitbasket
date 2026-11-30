@@ -3,8 +3,6 @@ let
   domain = "kpp.${config.networking.domain}";
   user = "kpp";
   group = "kpp";
-  uid = 500;
-  dataDir = "/var/lib/kpp";
   webRoot = kpp.packages.x86_64-linux.kpp;
 in
 {
@@ -13,12 +11,6 @@ in
     "d /run/containers/kpp/ 0770 nginx nginx -"
   ];
   # create the user in both the container and the host system to keep ftp access consitently
-  users.users.kpp = {
-    group = group;
-    isSystemUser = true;
-    uid = uid;
-  };
-  users.groups.kpp.gid = uid;
   containers.kpp = {
     bindMounts = {
       # expose nginx via socket instead of port
@@ -60,15 +52,11 @@ in
         phpEnv."PATH" = lib.makeBinPath [ pkgs.php ];
       };
 
-      users.users.kpp = {
+      users.users."${user}" = {
         group = group;
         isSystemUser = true;
-        uid = uid;
       };
-      users.groups.kpp.gid = uid;
-      systemd.tmpfiles.rules = [
-        "d '${dataDir}' 0700 ${user} ${group} - -"
-      ];
+      users.groups.${group} = {};
       services.nginx = {
         enable = true;
         defaultListen = [{

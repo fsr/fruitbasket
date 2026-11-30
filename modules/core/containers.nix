@@ -9,7 +9,7 @@ in
         ({ ... }: {
           config = {
             autoStart = true;
-            privateUsers = "no";
+            privateUsers = "pick";
 
             config = {
               system.stateVersion = "26.05";
