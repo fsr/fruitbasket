@@ -8,6 +8,10 @@ let
   tudNets = [ "141.30.0.0/16" "141.76.0.0/16" "2a13:dd80::/29" ]; # "2001:638:90b::/48"
 in
 {
+  fileSystems."/var/lib/machines/minecraft" = {
+    device = "rpool/nixos/var/lib/machines/minecraft";
+    fsType = "zfs";
+  };
   systemd.nspawn.minecraft = {
     enable = true;
     networkConfig = {
@@ -17,6 +21,15 @@ in
   };
 
   systemd.targets.machines.wants = [ "systemd-nspawn@minecraft.service" ];
+
+  # prevent overloading the whole system
+  systemd.services."systemd-nspawn@minecraft" = {
+    overrideStrategy = "asDropin";
+    serviceConfig = {
+      MemoryHigh = "48G";
+      MemoryMax="56G";
+    };
+  };
 
   networking.firewall = {
     allowedTCPPorts = [ 25565 19132 ];
