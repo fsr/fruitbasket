@@ -41,7 +41,7 @@ in
         auth_url = "https://idm.ifsr.de/application/o/authorize/";
         token_url = "https://idm.ifsr.de/application/o/token/";
         api_url = "https://idm.ifsr.de/application/o/userinfo/";
-        role_attribute_path = "contains(roles[*], 'admin') && 'GrafanaAdmin' || contains(roles[*], 'editor') && 'Editor' || 'Viewer'";
+        role_attribute_path = "contains(groups, 'admins') && 'GrafanaAdmin' || contains(groups, 'grafana') && 'Editor' || 'Viewer'";
         allow_assign_grafana_admin = true;
       };
     };
