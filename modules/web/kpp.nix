@@ -4,20 +4,13 @@ let
   user = "kpp";
   group = "kpp";
   webRoot = kpp.packages.x86_64-linux.kpp;
+  # temporal workaround. will be port 80 once proper container networking is in place
+  nginxContainerPort = 7001;
 in
 {
 
-  systemd.tmpfiles.rules = [
-    "d /run/containers/kpp/ 0770 nginx nginx -"
-  ];
-  # create the user in both the container and the host system to keep ftp access consitently
   containers.kpp = {
     bindMounts = {
-      # expose nginx via socket instead of port
-      "/run/containers/kpp" = {
-        hostPath = "/run/containers/kpp";
-        isReadOnly = false;
-      };
       # actual ftp folder
       "/srv/ftp/gedankenprotokolle" = {
         hostPath = "/srv/ftp/gedankenprotokolle";
@@ -60,7 +53,8 @@ in
       services.nginx = {
         enable = true;
         defaultListen = [{
-          addr = "unix:/run/containers/kpp/nginx.sock";
+          port = nginxContainerPort;
+          addr = "localhost";
         }];
 
         virtualHosts.${domain} = {
@@ -89,7 +83,7 @@ in
   services.nginx.virtualHosts."${domain}" = rec {
     locations = {
       "/" = {
-        proxyPass = "http://unix:/run/containers/kpp/nginx.sock";
+        proxyPass = "http://localhost:${toString nginxContainerPort}";
       };
       "/control" = {
         extraConfig = ''
