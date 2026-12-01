@@ -57,5 +57,11 @@ in
       #docker-compose # start group of containers for dev
       #podman-compose # start group of containers for dev
     ];
+
+    # network in docker breaks if it's not restarted when nftables restarts/reloads
+    systemd.services.nftables.serviceConfig.ExecReloadPost = [
+      "+/run/current-system/sw/bin/systemctl --no-block restart docker.service"
+    ];
+    systemd.services.docker.partOf = [ "nftables.service" ];
   };
 }
