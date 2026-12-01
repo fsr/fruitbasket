@@ -3,7 +3,7 @@ let
 #  tudV4 = "141.30.0.0/16, 141.76.0.0/16";
 #  tudV6 = "2a13:dd80::/29"; #, 2001:638:90b::/48";
 #  mcTcp = "25565, 19132"; # Java and Bedrock
-#  mcUdp = "19132, 19133"; # Bedrock
+#  mcUdp = "19132, 19133, 24454"; # Bedrock
 #  mcBlueMap = "8100";
   tudNets = [ "141.30.0.0/16" "141.76.0.0/16" "2a13:dd80::/29" ]; # "2001:638:90b::/48"
 in
@@ -20,6 +20,7 @@ in
     };
   };
 
+  # should even work without this line ~rouven
   systemd.targets.machines.wants = [ "systemd-nspawn@minecraft.service" ];
 
   # prevent overloading the whole system
@@ -33,7 +34,7 @@ in
 
   networking.firewall = {
     allowedTCPPorts = [ 25565 19132 ];
-    allowedUDPPorts = [ 19132 19133 ];
+    allowedUDPPorts = [ 19132 19133 24454 ];
   };
 
 #  networking.firewall.extraInputRules = ''
@@ -61,5 +62,9 @@ in
     };
   };
 	
-
+  services.prometheus.scrapeConfigs = [{
+    job_name = "minecraft";
+    static_configs = [{ targets = [ "127.0.0.1:9101" ]; }];
+    scrape_interval = "15s";
+  }];
 }
