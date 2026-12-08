@@ -36,7 +36,6 @@ in
           RewriteRule ^(.*)$ %{DOCUMENT_ROOT}/index.php [L]
         '';
       };
-
       extraConfig = ''
         wfLoadSkin( 'MinervaNeue' );
         $wgSitename = "FSR Wiki";
@@ -83,6 +82,8 @@ in
         VisualEditor = null;
         # the dir in the mediawiki-1.42.3.tar.gz inside of the extension folder is called "SyntaxHighlight_GeSHi" not "SyntaxHighlight"
         SyntaxHighlight_GeSHi = null;
+        TemplateData = null;
+        ParserFunctions = null;
         MobileFrontend = pkgs.fetchzip {
           url = "https://extdist.wmflabs.org/dist/extensions/MobileFrontend-REL1_45-0bc1c88.tar.gz";
           hash = "sha256-ZIMi6/2yOXjPUqwwopt6te49Yle0eK/lF9p2amK6eNs=";
