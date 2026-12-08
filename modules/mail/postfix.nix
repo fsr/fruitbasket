@@ -16,6 +16,12 @@ let
     # basic username => username@ifsr.de
     /^([^@+]*)(\+[^@]*)?@ifsr\.de$/ ''${1}
   '';
+  retired_lists = [
+    "events@ifsr.de"
+    "extern@ifsr.de"
+    "umfragen@ifsr.de"
+  ];
+  retired_list_map = pkgs.writeText "retired_lists" (builtins.concatStringsSep "\n" (map (list: "/^${list}$/ REJECT This list has been retired. For more information, visit https://ifsr.de/list-retirement") retired_lists));
 in
 {
   sops.secrets."postfix_ldap_aliases".owner = config.services.postfix.user;
@@ -75,7 +81,8 @@ in
           "reject_unauth_destination"
           "reject_unauth_pipelining"
           "reject_invalid_hostname"
-          "check_policy_service inet:localhost:12340"
+          "check_recipient_access pcre:${retired_list_map}"
+          "check_policy_service inet:localhost:12340" # postfix quota
         ];
         smtpd_relay_restrictions = [
           "permit_sasl_authenticated"
