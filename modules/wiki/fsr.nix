@@ -38,6 +38,7 @@ in
       };
       extraConfig = ''
         wfLoadSkin( 'MinervaNeue' );
+        wfLoadSkin( 'Citizen' );
         $wgSitename = "FSR Wiki";
         $wgArticlePath = '/$1';
 
@@ -95,6 +96,14 @@ in
         OpenIDConnect = pkgs.fetchzip {
           url = "https://extdist.wmflabs.org/dist/extensions/OpenIDConnect-REL1_45-823864e.tar.gz";
           hash = "sha256-TvSGdAf2hZy3dPLCdvAt68K0/iticUDvW+Hc+BB2lqQ=";
+        };
+      };
+      skins = {
+        Citizen = pkgs.fetchFromGitHub {
+          owner = "StarCitizenTools";
+          repo= "mediawiki-skins-citizen";
+          rev = "v3.25.2";
+          hash = "sha256-7tCr8ACtCPLF/Xc9BCvYpq+eRMKnFVH32V00ozpaCcM=";
         };
       };
     };
