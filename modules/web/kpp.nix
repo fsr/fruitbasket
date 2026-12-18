@@ -86,6 +86,7 @@ in
         proxyPass = "http://localhost:${toString nginxContainerPort}";
       };
       "/control" = {
+        proxyPass = "http://localhost:${toString nginxContainerPort}";
         extraConfig = ''
           auth_request     /outpost.goauthentik.io/auth/nginx;
           error_page       401 = @goauthentik_proxy_signin;
