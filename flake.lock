@@ -142,11 +142,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793005756,
-        "narHash": "sha256-GKEN4qlOhahCzHN3lwKtow/zwd8GDjsf+gQzmoBcC28=",
+        "lastModified": 1797778779,
+        "narHash": "sha256-dqlRIY8/vTKwAg9kC1gj3GX3eG0K6dQRxTSyfkVIK9I=",
         "owner": "fsr",
         "repo": "kpp",
-        "rev": "22a374412cd24a821413349bde9a7451aa7b62e1",
+        "rev": "a928b19a397fd8a513ae748e1947f53742194ed7",
         "type": "github"
       },
       "original": {
