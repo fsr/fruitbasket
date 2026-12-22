@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   services.rsyslogd = {
     enable = true;
@@ -9,26 +9,27 @@
       auth.*                          -/var/log/auth.log
     '';
   };
-  services.logrotate.configFile = pkgs.writeText "logrotate.conf" ''
-    weekly
-    missingok
-    notifempty
-    rotate 4
-    "/var/log/postfix.log" {
-      compress
-      delaycompress
-      weekly
-      rotate 156
-    }
-    "/var/log/nginx/*.log" {
-      compress
-      delaycompress
-      weekly
-      postrotate
-        [ ! -f /var/run/nginx/nginx.pid ] || kill -USR1 `cat /var/run/nginx/nginx.pid`
-      endscript
-      rotate 26
-      su nginx nginx
-    }
-  '';
+  services.logrotate.settings = {
+    header = {
+      frequency = "weekly";
+      missingok = true;
+      notifempty = true;
+      compress = true;
+      delaycompress = true;
+    };
+
+    "/var/log/postfix.log" = {
+      rotate = 156;
+
+    };
+  };
+  # TODO port this script to settings
+  # services.logrotate.configFile = pkgs.writeText "logrotate.conf" ''
+  #   "/var/log/nginx/*.log" {
+  #     postrotate
+  #       [ ! -f /var/run/nginx/nginx.pid ] || kill -USR1 `cat /var/run/nginx/nginx.pid`
+  #     endscript
+  #     su nginx nginx
+  #   }
+  # '';
 }

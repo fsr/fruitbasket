@@ -8,7 +8,6 @@
   boot.initrd = {
     availableKernelModules = [ "mlx5_core" ];
     systemd = {
-      enable = true;
       network = {
         enable = true;
         networks."10-wired-default" = config.systemd.network.networks."10-wired-default";

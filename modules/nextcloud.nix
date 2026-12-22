@@ -3,10 +3,6 @@ let
   domain = "nc.${config.networking.domain}";
 in
 {
-  sops.secrets = {
-    nextcloud_adminpass.owner = "nextcloud";
-  };
-
   services = {
     nextcloud = {
       enable = true;
@@ -16,8 +12,6 @@ in
       https = true; # Use https for all urls
       config = {
         dbtype = "pgsql";
-        adminpassFile = config.sops.secrets.nextcloud_adminpass.path;
-        adminuser = "root";
       };
       # postgres database is configured automatically
       database.createLocally = true;

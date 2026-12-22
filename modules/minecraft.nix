@@ -15,7 +15,7 @@
   };
   systemd.nspawn.minecraft = {
     enable = true;
-    networkConfig = {
+    settings.Network = {
       Private = false;
       VirtualEthernet = false;
     };
