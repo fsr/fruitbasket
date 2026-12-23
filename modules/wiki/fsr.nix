@@ -109,7 +109,6 @@ in
     };
 
     nginx = {
-      recommendedProxySettings = true;
       virtualHosts.${domain} = {
         extraConfig = ''
           allow 141.30.0.0/16;

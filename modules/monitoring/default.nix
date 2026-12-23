@@ -114,7 +114,6 @@ in
     ProtectHome = lib.mkForce false;
   };
 
-  # nginx reverse proxy
   services.nginx.virtualHosts.${domain} = {
     extraConfig = ''
       allow 141.30.0.0/16;
