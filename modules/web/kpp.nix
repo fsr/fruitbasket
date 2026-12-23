@@ -81,6 +81,11 @@ in
     };
   };
   services.nginx.virtualHosts."${domain}" = rec {
+    extraConfig = ''
+      allow 141.30.0.0/16;
+      allow 141.76.0.0/16;
+      deny all;
+    '';
     locations = {
       "/" = {
         proxyPass = "http://localhost:${toString nginxContainerPort}";

@@ -71,6 +71,11 @@
     ensureDatabases = [ "mailman" "mailman-web" ];
   };
   services.nginx.virtualHosts."lists.${config.networking.domain}" = {
+    extraConfig = ''
+      allow 141.30.0.0/16;
+      allow 141.76.0.0/16;
+      deny all;
+    '';
     locations."/accounts/signup" = {
       extraConfig = ''
         allow 141.30.0.0/16;

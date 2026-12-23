@@ -116,6 +116,11 @@ in
 
   # nginx reverse proxy
   services.nginx.virtualHosts.${domain} = {
+    extraConfig = ''
+      allow 141.30.0.0/16;
+      allow 141.76.0.0/16;
+      deny all;
+    '';
     locations."/" = {
       proxyPass = "http://localhost:${toString config.services.grafana.settings.server.http_port}";
       proxyWebsockets = true;

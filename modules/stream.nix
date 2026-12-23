@@ -6,6 +6,11 @@ in
     nginx = {
       virtualHosts = {
         "stream.${config.networking.domain}" = {
+          extraConfig = ''
+            allow 141.30.0.0/16;
+            allow 141.76.0.0/16;
+            deny all;
+          '';
           locations."/" =
             {
               proxyPass = "http://${toString cfg.listen}:${toString cfg.port}";
