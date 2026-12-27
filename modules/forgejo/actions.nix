@@ -4,6 +4,7 @@
   services.forgejo-runner = {
     instances."quitte" = {
       enable = true;
+      secrets.server.connections.default.token_url = config.sops.secrets."forgejo/runner-token".path;
       settings = {
         runner = {
           labels = [
@@ -19,7 +20,6 @@
           url = "https://git.ifsr.de";
           # migrated from gitea-runner
           uuid = "a47be015-4ec2-43d7-87b3-0f4830992c95";
-          token_url = config.sops.secrets."forgejo/runner-token".path;
         };
         container = {
           # use podman's default network, otherwise dns was not working for some reason
